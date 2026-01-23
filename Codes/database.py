@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple, Dict, Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "location.db"
+DB_PATH = BASE_DIR / "Data" / "location.db"
 DB_NAME = str(DB_PATH)
 
 

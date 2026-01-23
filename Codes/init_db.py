@@ -1,6 +1,10 @@
 import csv
 import sqlite3
 from Codes.database import init_db, DB_NAME
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, 'Data')
 
 
 def import_csv_to_db(csv_file):
@@ -20,7 +24,7 @@ def import_csv_to_db(csv_file):
             lat_raw = row["Latitude"].strip()
             lon_raw = row["Longitude"].strip()
 
-            # 🔒 Proteção: pular linhas sem lat/lon
+            # skip lines with invalid lat/lon
             if not lat_raw or not lon_raw:
                 invalid += 1
                 continue
@@ -56,6 +60,5 @@ if __name__ == "__main__":
     init_db()
 
     print("Importing CSV...")
-    import_csv_to_db("dbrt.csv")
-
+    import_csv_to_db(os.path.join(DATA_DIR, "dbrt.csv"))
     print("Done.")

@@ -1,6 +1,6 @@
 import sqlite3
 
-from Codes.database import DB_NAME
+from database import DB_NAME
 
 conn = sqlite3.connect(DB_NAME)
 c = conn.cursor()

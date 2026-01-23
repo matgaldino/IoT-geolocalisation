@@ -11,7 +11,7 @@ WIGLE_USER = os.getenv("WIGLE_API_NAME")       # Nom d'utilisateur WiGLE
 WIGLE_API_KEY = os.getenv("WIGLE_API_KEY")     # Clé API WiGLE
 
 if not WIGLE_USER or not WIGLE_API_KEY:
-    print("❌ ERREUR : Les clés WiGLE ne sont pas définies dans le fichier .env")
+    print("ERREUR : Les clés WiGLE ne sont pas définies dans le fichier .env")
     exit(1)
 
 # === CONFIGURATION ===
@@ -21,8 +21,11 @@ LAT_MAX = 48.8486
 LON_MIN = 2.3481
 LON_MAX = 2.3631
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, 'Data')
+
 MIN_LASTUPDT = "20230101000000"   # Réseaux mis à jour >= 2023
-OUTPUT_CSV = "wigle.csv"
+OUTPUT_CSV = os.path.join(DATA_DIR, "wigle.csv")
 MAX_PAGES = 10  # Maximum 10 pages
 
 # === FONCTION POUR INTERROGER L’API WIGLE ===
@@ -48,18 +51,18 @@ def search_wigle(lat1, lat2, lon1, lon2, search_after=None):
     )
 
     if response.status_code == 429:
-        print("⚠️  Limite quotidienne atteinte (HTTP 429). Réessaie demain.")
+        print("Limite quotidienne atteinte (HTTP 429). Réessaie demain.")
         return None
 
     if response.status_code != 200:
-        print("❌ Erreur:", response.status_code, response.text)
+        print("Erreur:", response.status_code, response.text)
         return None
 
     return response.json()
 
 # === EXÉCUTION PRINCIPALE ===
 def main():
-    print("🚀 Début de la collecte depuis WiGLE...")
+    print("Début de la collecte depuis WiGLE...")
     all_results = []
     search_after = None
     pages = 0
@@ -68,7 +71,7 @@ def main():
         data = search_wigle(LAT_MIN, LAT_MAX, LON_MIN, LON_MAX, search_after)
 
         if not data or not data.get("success"):
-            print("❌ Erreur API ou pas de données.")
+            print("Erreur API ou pas de données.")
             break
 
         results = data.get("results", [])
@@ -114,8 +117,8 @@ def main():
                 net.get("qos", "")         # Qualité de localisation
             ])
 
-    print(f"\n✅ Données sauvegardées dans : {OUTPUT_CSV}")
-    print(f"📌 Réseaux récupérés : {len(all_results)}")
+    print(f"\nDonnées sauvegardées dans : {OUTPUT_CSV}")
+    print(f"Réseaux récupérés : {len(all_results)}")
 
 if __name__ == "__main__":
     main()

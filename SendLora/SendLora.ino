@@ -196,7 +196,7 @@ uint8_t rssiToUnsigned(int rssi) {
 }
 
 // ======================================================
-// Detecta se o MAC é local (bit U/L = 1 → hotspot / celular)
+// Detects if MAC is local (U/L bit = 1 → hotspot / cellphone)
 // ======================================================
 bool isLocalMAC(const uint8_t* mac) {
   return (mac[0] & 0x02) != 0;
@@ -205,7 +205,7 @@ bool isLocalMAC(const uint8_t* mac) {
 // ======================================================
 // BUILD PAYLOAD: 5 strongest APs (MAC 6 bytes + RSSI 1 byte)
 // + DEBUG: SSID + MAC + RSSI
-// + FILTRO: Ignorar MAC local / hotspot
+// + FILTER: Ignore local MAC / hotspot
 // ======================================================
 String buildWiFiPayloadHEX() {
   int n = WiFi.scanNetworks();
@@ -214,7 +214,7 @@ String buildWiFiPayloadHEX() {
     return "";
   }
 
-  // Criar vetor auxiliar (indice + RSSI)
+  // Create auxiliary array (index + RSSI)
   struct APInfo {
     int index;
     int rssi;
@@ -227,7 +227,7 @@ String buildWiFiPayloadHEX() {
     aps[i].rssi = WiFi.RSSI(i);
   }
 
-  // Ordenação por RSSI (maior primeiro)
+  // Sorting by RSSI (highest first)
   for (int i = 0; i < n - 1; i++) {
     for (int j = i + 1; j < n; j++) {
       if (aps[j].rssi > aps[i].rssi) {
@@ -238,7 +238,7 @@ String buildWiFiPayloadHEX() {
     }
   }
 
-  Serial.printf("\n=== SCAN COMPLETO: %d redes detectadas ===\n", n);
+  Serial.printf("\n=== COMPLETE SCAN: %d networks detected ===\n", n);
 
   String hex = "";
   int added = 0;
@@ -251,16 +251,16 @@ String buildWiFiPayloadHEX() {
     String ssid = WiFi.SSID(idx);
 
     // ======================================================
-    // FILTRO: Ignorar MAC local (hotspot)
+    // FILTER: Ignore local MAC (hotspot)
     // ======================================================
     if (isLocalMAC(mac)) {
-      Serial.printf("IGNORANDO HOTSPOT: SSID=\"%s\"  MAC=%s (U/L bit = 1)\n",
+      Serial.printf("IGNORING HOTSPOT: SSID=\"%s\"  MAC=%s (U/L bit = 1)\n",
                     ssid.c_str(),
                     macToHex(mac).c_str());
       continue;
     }
 
-    // Converter RSSI
+    // Convert RSSI
     uint8_t rssiByte = rssiToUnsigned(aps[k].rssi);
 
     // PRINT DEBUG
@@ -273,7 +273,7 @@ String buildWiFiPayloadHEX() {
       rssiByte
     );
 
-    // Montar payload LoRa
+    // Build LoRa payload
     hex += macToHex(mac);
     hex += byteToHex(rssiByte);
 
@@ -281,7 +281,7 @@ String buildWiFiPayloadHEX() {
   }
 
   if (added == 0) {
-    Serial.println("\n⚠ Nenhuma rede válida após filtros (todas eram hotspots).");
+    Serial.println("\nNo valid networks after filters (all were hotspots).");
     return "";
   }
 

@@ -12,10 +12,13 @@ from Codes.database import (
     get_latest_position,
     get_positions_between,
 )
-from localization import estimate_position_weighted_centroid
+from Codes.localization import estimate_position_weighted_centroid
 
 app = FastAPI()
 init_db()
+
+# Define base directory
+BASE_DIR = Path(__file__).resolve().parent
 
 
 @app.get("/")
@@ -25,7 +28,7 @@ def root():
 
 @app.get("/map", response_class=HTMLResponse)
 def map_page():
-    html = Path("map.html").read_text(encoding="utf-8")
+    html = (BASE_DIR / "Codes" / "map.html").read_text(encoding="utf-8")
     return HTMLResponse(content=html)
 
 
