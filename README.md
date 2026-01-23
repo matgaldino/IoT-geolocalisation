@@ -1,5 +1,10 @@
 # 📡 Système de Géolocalisation par WiFi avec ESP32 et LoRaWAN
 
+<p align="center">
+  <img src="Images/intervalo.jpg" alt="Radar 2D VGA" width="500">
+</p>
+
+
 ## 📋 Présentation du Projet
 
 Ce projet implémente un système de géolocalisation basé sur les réseaux WiFi détectés par un microcontrôleur ESP32. Les données sont transmises via LoRaWAN (The Things Network) vers un serveur FastAPI qui estime la position géographique en croisant les informations avec une base de données d'access points WiFi (WiGLE).
@@ -32,6 +37,10 @@ Ce projet implémente un système de géolocalisation basé sur les réseaux WiF
 | **Serveur FastAPI** | Python 3.11+ | API REST + traitement données |
 | **SQLite** | Base de données | Stockage positions + APs WiFi |
 | **Interface Web** | HTML/JS + Leaflet.js | Visualisation carte interactive |
+
+<p align="center">
+  <img src="Images/architecture.jpg" alt="Radar 2D VGA" width="500">
+</p>
 
 ---
 
