@@ -39,7 +39,7 @@ Ce projet implémente un système de géolocalisation basé sur les réseaux WiF
 | **Interface Web** | HTML/JS + Leaflet.js | Visualisation carte interactive |
 
 <p align="center">
-  <img src="Images/architecture.jpg" alt="architecture" width="500">
+  <img src="Images/architecture.png" alt="architecture" width="500">
 </p>
 
 ---
