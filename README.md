@@ -1,7 +1,7 @@
 # 📡 Système de Géolocalisation par WiFi avec ESP32 et LoRaWAN
 
 <p align="center">
-  <img src="Images/intervalo.jpg" alt="Radar 2D VGA" width="500">
+  <img src="Images/intervalo.jpg" alt="demo" width="500">
 </p>
 
 
@@ -39,7 +39,7 @@ Ce projet implémente un système de géolocalisation basé sur les réseaux WiF
 | **Interface Web** | HTML/JS + Leaflet.js | Visualisation carte interactive |
 
 <p align="center">
-  <img src="Images/architecture.jpg" alt="Radar 2D VGA" width="500">
+  <img src="Images/architecture.jpg" alt="architecture" width="500">
 </p>
 
 ---
